@@ -1,5 +1,6 @@
-package com.vijay.putawayautomation
 
+package com.vijay.putawayautomation
+import android.os.Build
 import android.accessibilityservice.AccessibilityService
 import android.os.Bundle
 import android.os.Handler
@@ -57,7 +58,13 @@ class PutawayAccessibilityService : AccessibilityService() {
                     putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, step.value)
                 }
                 val setOk = field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
-                val enterOk = field.performAction(AccessibilityNodeInfo.ACTION_IME_ENTER)
+                val enterOk = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+    field.performAction(
+        AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id
+    )
+} else {
+    false
+}
                 if (!setOk || !enterOk) { stopWithError(); return@postDelayed }
                 position++
                 schedule(delayMs)
