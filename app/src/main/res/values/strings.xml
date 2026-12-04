@@ -1,1 +1,6 @@
-<string name="accessibility_service_description">Automates the user-started Putaway workflow by entering PT codes, bin names and barcode URLs, then selecting Close Putaway.</string>
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Putaway Automation</string>
+    <string name="accessibility_service_description">Automates the user-started Putaway workflow by entering PT codes, bin names and barcode URLs, then selecting Close Putaway.</string>
+</resources>
