@@ -1,7 +1,8 @@
+
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged|typeViewFocused"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:notificationTimeout="100"
     android:canRetrieveWindowContent="true"
     android:canPerformGestures="false"
-    android:description="Automates the user-started Putaway workflow by entering PT codes, bin names and barcode URLs, then selecting Close Putaway." />
+    android:description="@string/accessibility_service_description" />
